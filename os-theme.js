@@ -127,8 +127,8 @@
   }
   css += '\nhtml[data-tbp] .action-menu-icon .iconify,html[data-tbp] .glass-icon-container .iconify{background:linear-gradient(180deg,#fff3c9,#f7e3a4 35%,#d9b56a 70%,#a8813a)!important}';
   /* 3D emerald + gold picture icons (files next to this script) for the main menu items; they replace the mask of the same icon class */
-  var BASE = 'https://gunsk8r-eng.github.io/tb-member-theme/';
-  try { var cu = d.currentScript && d.currentScript.src; if (cu && /tb-member-theme\.js/.test(cu)) BASE = cu.replace(/[^\/]*$/, ''); } catch (e) {}
+  var BASE = 'https://gunsk8r-eng.github.io/os-member-theme/';
+  try { var cu = d.currentScript && d.currentScript.src; if (cu && /os-theme\.js/.test(cu)) BASE = cu.replace(/[^\/]*$/, ''); } catch (e) {}
   var PIC = {
     'i-game-icons\\:cash': 'deposit', 'i-game-icons\\:receive-money': 'withdraw', 'i-game-icons\\:backward-time': 'history',
     'i-game-icons\\:present': 'promo', 'i-game-icons\\:coins': 'cashback', 'i-lucide\\:ticket': 'ticket',
@@ -136,7 +136,7 @@
     'i-game-icons\\:three-friends': 'friends', 'i-heroicons\\:user': 'profile'
   };
   var OV = window.__osmtIcons || {};
-  for (var p in {}) {
+  for (var p in PIC) {
     var src = OV[PIC[p]] || (BASE + 'ic-' + PIC[p] + '.webp');
     css += '\nhtml[data-tbp] .action-menu-icon .iconify.' + p + ',html[data-tbp] .glass-icon-container .iconify.' + p + '{-webkit-mask-image:none!important;mask-image:none!important;background:url("' + src + '") center/contain no-repeat!important}';
   }
@@ -224,11 +224,13 @@
     '@media (max-width:380px){' + GA + '>div{padding:9px 9px 11px!important}' + GA + ' summary,' + GA + ' a.glass-button-primary.glass-button-primary.glass-button-primary.glass-button-primary{font-size:12px!important}}'
   ].join('\n');
   /* bottom menu bar: the same picture icons */
-  var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support' };
-  for (var n in {}) {
+  var NAV = { 'i-lucide\\:home': 'home', 'i-lucide\\:hand-coins': 'deposit', 'i-lucide\\:gift': 'promo', 'i-lucide\\:headset': 'support', 'i-lucide\\:log-in': 'login', 'i-lucide\\:user-plus': 'register' };
+  for (var n in NAV) {
     var ns = OV[NAV[n]] || (BASE + 'ic-' + NAV[n] + '.webp');
     css += '\nhtml[data-tbp] .nav-icon-wrapper .iconify.' + n + '{-webkit-mask-image:none!important;mask-image:none!important;background:url("' + ns + '") center/contain no-repeat!important;width:30px!important;height:30px!important}';
   }
+  css += '\nhtml[data-tbp] .action-menu-icon .iconify[class*="i-game-icons"]{width:34px!important;height:34px!important}';
+  css += '\nhtml[data-tbp] .glass-icon-container .iconify{width:54px!important;height:54px!important}';
   /* pages that still had the system's green / grey accents: redeem code, mini games, member rank, refer a friend, profile */
   var X = 'html[data-tbp] ', GB = 'linear-gradient(180deg,rgba(31,21,8,.94),rgba(15,11,4,.94))', GD = 'linear-gradient(180deg,#f7e3a4,#d9b56a 55%,#b08a3f)';
   css += '\n' + [
