@@ -389,5 +389,33 @@
     var g = d.createElement('span'); g.className = 'osg'; g.textContent = 'เพิ่มเพื่อน'; a.appendChild(g);
     car.insertAdjacentElement('afterend', a); H.setAttribute('data-osline', '1');
   };
-  setInterval(function () { try { lineCard(); } catch (e) {} var on = /^(login|register)$/.test(H.getAttribute('data-tbp') || ''); ['pgh-host', 'live-chat-widget'].forEach(function (id) { var e = d.getElementById(id); if (e) { if (on) { if (!e.hasAttribute('data-osg')) e.setAttribute('data-osg', '1'); } else if (e.hasAttribute('data-osg')) e.removeAttribute('data-osg'); } }); }, 600);
+  /* ชื่อโปรโมชั่น: วลีที่ยาวกว่าการ์ด (ไม่มีช่องว่างให้ตัด) แบ่งที่คำเชื่อม / คำขึ้นต้นวลี แทนการปล่อยให้คำตกบรรทัดเอง และอีโมจิที่อยู่เดี่ยวหัว-ท้ายให้ติดกับวลีข้างเคียง (จัดวางอย่างเดียว ตัวข้อความเดิม) */
+  var refine = function () {
+    var hs = d.querySelectorAll('.promotion-image-frame~h3,section.public-promotions article h2,html[data-tbv=pcond] .liquid-glass-bg .space-y-2>.mt-6>h2');
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i]; if (h.getAttribute('data-osr') === '1' || !h.querySelector('.tbw') || !h.clientWidth) continue;
+      var lh = parseFloat(getComputedStyle(h).lineHeight) || 20, guard = 0, sp, k;
+      for (;;) {
+        var done = true; sp = h.querySelectorAll('.tbw');
+        for (k = 0; k < sp.length; k++) {
+          var s = sp[k]; if (s.getBoundingClientRect().height < lh * 1.6) continue;
+          var t = s.textContent, re = /(ฝาก|รับ|และ|หรือ|ทั้ง|ทุก|ของ|พร้อม|สำหรับ)/g, m, best = -1, mid = t.length / 2;
+          while ((m = re.exec(t))) { var ix = m.index; if (ix < 3 || ix > t.length - 3) continue; if (m[0] === 'รับ' && t.slice(ix - 4, ix) === 'ต้อน') continue; if (best < 0 || Math.abs(ix - mid) < Math.abs(best - mid)) best = ix; }
+          if (best < 0) continue;
+          var nw = d.createElement('span'); nw.className = 'tbw'; nw.textContent = t.slice(best); s.textContent = t.slice(0, best); s.parentNode.insertBefore(nw, s.nextSibling); done = false; break;
+        }
+        if (done || ++guard > 8) break;
+      }
+      sp = h.querySelectorAll('.tbw'); var E = /^[^0-9A-Za-z฀-๿]+$/;
+      if (sp.length > 1) {
+        var last = sp[sp.length - 1], pv = sp[sp.length - 2];
+        if (E.test(last.textContent)) { var o1 = pv.textContent; pv.textContent = o1 + ' ' + last.textContent; if (pv.getBoundingClientRect().height < lh * 1.6) last.remove(); else pv.textContent = o1; }
+        sp = h.querySelectorAll('.tbw'); var f0 = sp[0], nx = sp[1];
+        if (nx && E.test(f0.textContent)) { var o2 = nx.textContent; nx.textContent = f0.textContent + ' ' + o2; if (nx.getBoundingClientRect().height < lh * 1.6) f0.remove(); else nx.textContent = o2; }
+      }
+      h.setAttribute('data-osr', '1');
+    }
+  };
+  window.addEventListener('resize', function () { var q = d.querySelectorAll('[data-osr]'); for (var i = 0; i < q.length; i++) q[i].removeAttribute('data-osr'); });
+  setInterval(function () { try { lineCard(); } catch (e) {} try { refine(); } catch (e) {} var on = /^(login|register)$/.test(H.getAttribute('data-tbp') || ''); ['pgh-host', 'live-chat-widget'].forEach(function (id) { var e = d.getElementById(id); if (e) { if (on) { if (!e.hasAttribute('data-osg')) e.setAttribute('data-osg', '1'); } else if (e.hasAttribute('data-osg')) e.removeAttribute('data-osg'); } }); }, 600);
 })();
