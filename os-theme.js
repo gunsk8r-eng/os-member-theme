@@ -491,3 +491,5 @@
   setInterval(check, 1000);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
 })();
+
+(function(){try{var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.name='theme-color';(document.head||document.documentElement).appendChild(m);}m.content='#0b0805';}catch(e){}})();
