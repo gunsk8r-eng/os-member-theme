@@ -419,3 +419,75 @@
   window.addEventListener('resize', function () { var q = d.querySelectorAll('[data-osr]'); for (var i = 0; i < q.length; i++) q[i].removeAttribute('data-osr'); });
   setInterval(function () { try { lineCard(); } catch (e) {} try { refine(); } catch (e) {} var on = /^(login|register)$/.test(H.getAttribute('data-tbp') || ''); ['pgh-host', 'live-chat-widget'].forEach(function (id) { var e = d.getElementById(id); if (e) { if (on) { if (!e.hasAttribute('data-osg')) e.setAttribute('data-osg', '1'); } else if (e.hasAttribute('data-osg')) e.removeAttribute('data-osg'); } }); }, 600);
 })();
+
+/* ประกาศปิดถอน 23:00-00:30 น. (เวลาไทย) ของ osiris168: ขึ้นเฉพาะเมื่อเข้าหน้าถอนเงิน ^/withdraw(?:al)?/?$ ในช่วงเวลานั้น
+   นับถอยหลังถึงเวลาเปิดถอน และหายเองเมื่อถึงเวลา · สร้างด้วย christmas/_kit/kit-wd-close.js */
+(function () {
+  if (window.__wdc) return; window.__wdc = 1;
+  var FROM = 82800, TO = 1800;
+  var CSS = ":host{all:initial}*{box-sizing:border-box}.bg{position:fixed;inset:0;z-index:2147483647;display:flex;padding:16px;overflow:auto;font-family:Kanit,Tahoma,sans-serif;-webkit-font-smoothing:antialiased;animation:wdf .25s ease-out}.box{position:relative;width:min(400px,100%);margin:auto;animation:wdu .3s ease-out}p{margin:0}b{font-weight:inherit}#lg{display:block}#lg:not([src]){display:none}button{font-family:Kanit,Tahoma,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.x{position:absolute;z-index:2;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;font:400 26px/1 Arial,sans-serif}.ok:active{transform:translateY(1px)}.x:focus-visible,.ok:focus-visible{outline:2px solid #fff;outline-offset:3px}@keyframes wdf{from{opacity:0}}@keyframes wdu{from{opacity:0;transform:translateY(14px) scale(.97)}}@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}.bg{background:radial-gradient(circle at 50% 30%,rgba(40,28,8,.55),rgba(0,0,0,.86));font-family:\"IBM Plex Sans Thai\",\"Bai Jamjuree\",Prompt,Tahoma,sans-serif}.box{border-radius:20px;overflow:hidden;padding:2px;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 60px rgba(226,178,76,.28)}.rg{position:absolute;left:50%;top:50%;width:200%;height:200%;margin:-100% 0 0 -100%;background:conic-gradient(#e2b24c,#fff3c9 8%,#e2b24c 16%,#0b0805 30%,#e2b24c 50%,#0b0805 62%,#fff3c9 80%,#e2b24c);animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.pop{position:relative;border-radius:18px;padding:14px 16px 14px;text-align:center;color:#fbf3dc;background:radial-gradient(70% 40% at 88% 8%,rgba(226,178,76,.22),transparent 70%),#0b0805}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-right:40px;text-align:right}#lg{height:44px;width:auto;max-width:46%;object-fit:contain}.st{font-size:11.5px;color:#b9a988;line-height:1.35}.st b{display:block;font-size:13px;font-weight:600;color:#ffe9a6}.tl{margin:8px 0 10px;font-weight:800;font-size:40px;line-height:1.1;background:linear-gradient(#fff6cf 15%,#ffe9a6 50%,#e2b24c 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2606) drop-shadow(0 4px 0 rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(226,178,76,.5))}.tabs{display:flex;gap:6px;padding:6px;border-radius:14px;background:#140f08;box-shadow:inset 0 0 0 1px rgba(226,178,76,.25)}.hc{flex:1;padding:8px 0;border-radius:10px;font-size:13.5px;font-weight:600;color:#8f8470;border:1px solid transparent}.hc.op{color:#ffe9a6;border-color:rgba(226,178,76,.45)}.bg[data-q=\"0\"] .q0,.bg[data-q=\"1\"] .q1,.bg[data-q=\"2\"] .q2{background:linear-gradient(#ffe9a6,#e2b24c);color:#1d1403;box-shadow:0 0 12px rgba(226,178,76,.5)}.bg[data-q=\"1\"] .q0,.bg[data-q=\"2\"] .q0,.bg[data-q=\"2\"] .q1{color:#5a5040;text-decoration:line-through}.card{position:relative;margin-top:12px;padding:12px 10px 16px;border-radius:16px;overflow:hidden;background:radial-gradient(80% 90% at 50% 0,rgba(226,178,76,.2),transparent 70%),linear-gradient(180deg,#1c1409,#120d06);box-shadow:inset 0 0 0 2px #e2b24c,0 0 18px rgba(226,178,76,.25)}.nx{font-size:12.5px;color:#d9b56a}.dg{display:flex;justify-content:center;align-items:flex-start;gap:2px;margin-top:2px}.u{display:flex;flex-direction:column;align-items:center;min-width:70px}.n{font-weight:800;font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums;background:linear-gradient(#fff6cf 15%,#ffe9a6 50%,#e2b24c 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2606)}.k{font-style:normal;font-size:11px;color:#b9a988}.c{font-weight:800;font-size:30px;line-height:1.35;color:#e2b24c}.tr{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:2px;background:rgba(226,178,76,.18)}.tr i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#e2b24c,#fff3c9);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 1s linear;box-shadow:0 0 8px #e2b24c}.inf{margin-top:12px;padding:10px 12px;border-radius:14px;background:#120d06;box-shadow:inset 0 0 0 1px rgba(226,178,76,.35)}.inf .rg{all:unset;display:block;font-size:13px;color:#b9a988}.inf .rg b{margin-left:6px;font-size:16px;font-weight:700;color:#ffe9a6}.m1{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:#d8cdb4}.m3{margin:6px 0 0;font-size:14px}.m3 b{color:#ffe9a6;font-weight:700}.sr{margin:4px 0 0;font-size:11.5px;color:#8f8470;font-style:italic}.ok{position:relative;margin-top:14px;height:50px;width:100%;border:0;border-radius:12px;font:700 18px/1 \"IBM Plex Sans Thai\",Tahoma,sans-serif;color:#1d1403;background:linear-gradient(#ffe9a6,#e2b24c);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -4px 7px rgba(90,60,10,.3),0 0 18px rgba(226,178,76,.35)}.ok:before,.ok:after{content:\"\\2726\";position:absolute;top:8px;font-size:12px;color:#fff;opacity:.85;animation:tw 1.8s ease-in-out infinite}.ok:before{left:16%}.ok:after{right:16%;top:auto;bottom:8px;animation-delay:.9s}@keyframes tw{50%{opacity:.15;transform:scale(.6)}}.x{top:12px;right:12px;width:34px;height:34px;background:#1a130a;color:#ffe9a6;border:1px solid rgba(226,178,76,.6);font-size:22px}@media (max-width:359px){.tl{font-size:34px;margin:6px 0 8px}.n{font-size:31px}.c{font-size:25px}.u{min-width:58px}.hc{font-size:12px}.m1{font-size:11.5px}.m3{font-size:13px}.pop{padding:12px 12px}#lg{height:36px}.card{margin-top:10px;padding:10px 8px 14px}.inf{margin-top:10px;padding:8px 10px}.ok{margin-top:10px;height:46px}.tabs{padding:4px}.hc{padding:7px 0}}";
+  var HTML = "<div class=\"box\"><div class=\"rg\"></div><div class=\"pop\"><button class=\"x\" type=\"button\" aria-label=\"ปิด\">&times;</button><div class=\"top\"><img id=\"lg\" alt=\"OSIRIS168\" src=\"https://pub-ef411ff1e9b241ca86de46b95f379b3a.r2.dev/6c164490efea7c93/site_config/logo_dark/8ee709ba-fc97-49cf-a9f5-0a67a1aa7e8c.png\"><div class=\"st\">ประกาศจากระบบ<b>ปิดการถอนชั่วคราว</b></div></div><div class=\"tl\">ปิดถอน</div><div class=\"tabs\"><span class=\"hc q0\">23:00</span><span class=\"hc q1\">23:30</span><span class=\"hc q2\">00:00</span><span class=\"hc op\">00:30</span></div><div class=\"card\"><div class=\"nx\">เปิดให้ถอนอีก</div><div class=\"dg\" role=\"timer\" aria-live=\"off\"><div class=\"u\"><b class=\"n\" id=\"h\">00</b><i class=\"k\">ชั่วโมง</i></div><span class=\"c\">:</span><div class=\"u\"><b class=\"n\" id=\"m\">00</b><i class=\"k\">นาที</i></div><span class=\"c\">:</span><div class=\"u\"><b class=\"n ta\" id=\"s\" data-tick>00</b><i class=\"k\">วินาที</i></div></div><div class=\"tr\"><i></i></div></div><div class=\"inf\"><div class=\"rg\"><span>ปิดการถอนช่วง</span><b>23:00 – 00:30 น.</b></div><p class=\"m1\">เนื่องจากระบบถอนกำลังสรุปบิลรายวัน<br>เพื่อป้องกันไม่ให้ยอดของลูกค้าสูญหาย หรือรายการถอนตกหล่น</p><p class=\"m3\">กรุณาทำรายการถอนใหม่ <b>หลังเวลา 00:30 น.</b></p><p class=\"sr\">ขออภัยในความไม่สะดวก</p></div><button class=\"ok\" type=\"button\">กลับหน้าหลัก</button></div></div>";
+  function thSec() {
+    var d = window.__wdNow ? window.__wdNow() : new Date();
+    return ((d.getUTCHours() + 7) % 24) * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds();
+  }
+  function closed(s) { return FROM < TO ? (s >= FROM && s < TO) : (s >= FROM || s < TO); }
+  function onWithdraw() { return window.__wdForce || (/^\/withdraw(?:al)?\/?$/.test(location.pathname) && true); }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function logo() {
+    var i = document.querySelector('#main-logo, img.logo, .navbar-brand img'); if (!i) return '';
+    var s = i.getAttribute('data-src') || i.currentSrc || i.src || '';
+    return /loading\.(png|gif)/.test(s) ? '' : s;
+  }
+  var host = null, root = null, bg = null;
+  function chat(v) {
+    ['live-chat-widget', 'pgh-host'].forEach(function (k) { var c = document.getElementById(k); if (c) c.style.display = v ? 'none' : ''; });
+  }
+  function hide(goHome) {
+    if (host) { host.remove(); host = null; root = null; bg = null; document.documentElement.style.overflow = ''; chat(''); }
+    if (goHome && onWithdraw() && !window.__wdForce) location.assign('/');
+  }
+  function set(k, v) { var e = root.getElementById(k); if (e && e.textContent !== v) e.textContent = v; }
+  function tick(s) {
+    if (!root) return;
+    var total = (TO - FROM + 86400) % 86400, left = (TO - s + 86400) % 86400;
+    set('h', p2(Math.floor(left / 3600))); set('m', p2(Math.floor(left % 3600 / 60))); set('s', p2(left % 60));
+    var st = bg.style;
+    st.setProperty('--p', Math.max(0, Math.min(1, 1 - left / total)).toFixed(4));
+    st.setProperty('--hr', ((s / 3600) % 12 * 30).toFixed(2) + 'deg');
+    st.setProperty('--mn', ((s % 3600) / 10).toFixed(2) + 'deg');
+    st.setProperty('--sc', (s % 60 * 6) + 'deg');
+    bg.setAttribute('data-q', Math.min(2, Math.floor((1 - left / total) * 3)));
+    var t = root.querySelectorAll('[data-tick]');
+    for (var i = 0; i < t.length; i++) { t[i].classList.toggle('ta'); t[i].classList.toggle('tb'); }
+  }
+  function show() {
+    if (host) return;
+    host = document.createElement('div'); host.id = 'wd-close-host';
+    root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>' + CSS + '</style><div class="bg" role="dialog" aria-modal="true" aria-label="ประกาศปิดการถอน 23:00-00:30 น.">' + HTML + '</div>';
+    bg = root.querySelector('.bg');
+    var lg = root.getElementById('lg'), src = logo(); if (lg && src) lg.src = src;
+    bg.addEventListener('click', function (e) { if (e.target === bg) hide(true); });
+    root.querySelector('.x').addEventListener('click', function () { hide(true); });
+    root.querySelector('.ok').addEventListener('click', function () { hide(true); });
+    document.body.appendChild(host);
+    document.documentElement.style.overflow = 'hidden'; chat(1);
+    setTimeout(function () { try { root.querySelector('.ok').focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
+  function check() {
+    var s = thSec();
+    // แชตโหลดทีหลัง จึงซ่อนซ้ำทุกวินาที · ถึงเวลาเปิดถอนแล้วประกาศหายเอง
+    if (onWithdraw() && closed(s)) { show(); tick(s); chat(1); } else hide(false);
+  }
+  document.addEventListener('keydown', function (e) { if (host && e.key === 'Escape') hide(true); });
+  window.addEventListener('hashchange', check);
+  window.addEventListener('popstate', check);
+  // ปุ่มของเว็บ (router-link ของ Vue) เปลี่ยนหน้าด้วย history.pushState ซึ่งไม่ยิง hashchange
+  ['pushState', 'replaceState'].forEach(function (k) {
+    var o = history[k]; if (typeof o !== 'function') return;
+    history[k] = function () { var v = o.apply(this, arguments); setTimeout(check, 0); return v; };
+  });
+  setInterval(check, 1000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
+})();
